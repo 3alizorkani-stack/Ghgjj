@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="mainHtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Sneaker Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :lang(ar) { font-family: 'Cairo', sans-serif; }
+        :lang(en) { font-family: 'Poppins', sans-serif; }
+        .hero-bg { background: radial-gradient(circle, #ffffff 0%, #f1f5f9 100%); }
+        .success-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1000; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
+        /* تحسين الصور لتظهر unbound و طافية */
+        .unbound-img { filter: drop-shadow(0 35px 50px rgba(0,0,0,0.25)); animation: float 5s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0) rotate(-10deg); } 50% { transform: translateY(-25px) rotate(-5deg); } }
+        .sub-img { filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15)); transition: 0.3s; }
+        .sub-img:hover { transform: scale(1.1); }
+    </style>
+</head>
+<body class="hero-bg text-slate-900 overflow-x-hidden">
+
+    <div id="successModal" class="success-overlay p-4">
+        <div class="bg-white p-10 rounded-[2.5rem] text-center max-w-sm w-full shadow-2xl">
+            <div class="text-6xl mb-4 text-green-500">✅</div>
+            <h2 id="successTitle" class="text-2xl font-black mb-2">تم طلبك بنجاح!</h2>
+            <p id="successText" class="text-slate-500 font-medium">سنتصل بك قريباً لتأكيد الطلب.</p>
+            <button onclick="closeModal()" id="successBtn" class="mt-6 w-full bg-blue-600 text-white py-3 rounded-2xl font-bold">موافق</button>
+        </div>
+    </div>
+
+    <div class="fixed top-6 left-6 z-50">
+        <button onclick="toggleLang()" id="langBtn" class="bg-black text-white px-8 py-3 rounded-full font-bold shadow-2xl hover:scale-110 transition-transform">English</button>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center min-h-[80vh]">
+            
+            <div class="space-y-8 order-2 lg:order-1 text-center lg:text-right">
+                <span class="bg-blue-100 text-blue-600 px-5 py-2 rounded-full text-xs font-black tracking-widest uppercase" data-ar="جودة ممتازة" data-en="PREMIUM QUALITY">جودة ممتازة</span>
+                <h1 id="heroTitle" class="text-6xl lg:text-8xl font-black leading-none" data-ar="حذاء رياضي أصلي" data-en="Elite Sneakers">حذاء رياضي أصلي</h1>
+                <p id="heroDesc" class="text-xl text-slate-500 font-medium leading-relaxed" data-ar="صُمم خصيصاً للراحة الفائقة والأداء العالي في كل خطوة." data-en="Specially designed for ultimate comfort and high performance in every step.">صُمم خصيصاً للراحة الفائقة والأداء العالي في كل خطوة.</p>
+                
+                <div class="flex gap-4 justify-center lg:justify-start">
+                    <img src="https://i.postimg.cc/vBgDV7FM/IMG-20260123-WA0010.jpg" class="w-24 h-24 rounded-3xl border-4 border-white sub-img object-cover">
+                    <img src="https://i.postimg.cc/NFRMNgjb/IMG-20260123-WA0011.jpg" class="w-24 h-24 rounded-3xl border-4 border-white sub-img object-cover">
+                </div>
+
+                <a href="#orderForm" id="mainActionBtn" class="inline-block bg-blue-600 text-white text-2xl font-black py-6 px-16 rounded-[2.5rem] shadow-2xl hover:bg-black transition-all" data-ar="اطلب الآن" data-en="Order Now">اطلب الآن</a>
+            </div>
+
+            <div class="order-1 lg:order-2 flex justify-center">
+                <img src="https://i.postimg.cc/v8x6gybm/IMG-20260123-WA0008.jpg" class="w-full max-w-xl unbound-img">
+            </div>
+        </div>
+
+        <section id="orderForm" class="mt-24 max-w-2xl mx-auto">
+            <div class="bg-white/80 backdrop-blur-md p-10 md:p-14 rounded-[3.5rem] shadow-2xl border border-white">
+                <h2 id="formTitle" class="text-4xl font-black text-center mb-10" data-ar="تأكيد الطلب" data-en="Confirm Your Order">تأكيد الطلب</h2>
+                
+                <form id="actualForm" onsubmit="sendOrder(event)" class="space-y-6">
+                    <input type="text" id="name" required placeholder="الإسم واللقب" data-placeholder-ar="الإسم واللقب" data-placeholder-en="Full Name" class="w-full p-5 bg-slate-50/50 rounded-2xl border-none ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-blue-500">
+                    
+                    <input type="tel" id="phoneInput" required placeholder="رقم الهاتف" data-placeholder-ar="رقم الهاتف" data-placeholder-en="Phone Number" class="w-full p-5 bg-slate-50/50 rounded-2xl border-none ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-blue-500">
+                    
+                    <select id="wilayaSelect" required class="w-full p-5 bg-slate-50/50 rounded-2xl border-none ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-blue-500 appearance-none">
+                        <option value="" data-ar="إختر الولاية" data-en="Select Province">إختر الولاية</option>
+                        <option value="Adrar">01 - Adrar - أدرار</option><option value="Chlef">02 - Chlef - الشلف</option><option value="Laghouat">03 - Laghouat - الأغواط</option><option value="Oum El Bouaghi">04 - Oum El Bouaghi - أم البواقي</option><option value="Batna">05 - Batna - باتنة</option><option value="Bejaia">06 - Bejaia - بجاية</option><option value="Biskra">07 - Biskra - بسكرة</option><option value="Bechar">08 - Bechar - بشار</option><option value="Blida">09 - Blida - البليدة</option><option value="Bouira">10 - Bouira - البويرة</option><option value="Tamanrasset">11 - Tamanrasset - تمنراست</option><option value="Tebessa">12 - Tebessa - تبسة</option><option value="Tlemcen">13 - Tlemcen - تلمسان</option><option value="Tiaret">14 - Tiaret - تيارت</option><option value="Tizi Ouzou">15 - Tizi Ouzou - تيزي وزو</option><option value="Algiers">16 - Algiers - الجزائر</option><option value="Djelfa">17 - Djelfa - الجلفة</option><option value="Jijel">18 - Jijel - جيجل</option><option value="Setif">19 - Setif - سطيف</option><option value="Saida">20 - Saida - سعيدة</option><option value="Skikda">21 - Skikda - سكيكدة</option><option value="Sidi Bel Abbes">22 - Sidi Bel Abbes - سيدي بلعباس</option><option value="Annaba">23 - Annaba - عنابة</option><option value="Guelma">24 - Guelma - قالمة</option><option value="Constantine">25 - Constantine - قسنطينة</option><option value="Medea">26 - Medea - المدية</option><option value="Mostaganem">27 - Mostaganem - مستغانم</option><option value="M'Sila">28 - M'Sila - المسيلة</option><option value="Mascara">29 - Mascara - معسكر</option><option value="Ouargla">30 - Ouargla - ورقلة</option><option value="Oran">31 - Oran - وهران</option><option value="El Bayadh">32 - El Bayadh - البيض</option><option value="Illizi">33 - Illizi - إليزي</option><option value="Bordj Bou Arreridj">34 - Bordj Bou Arreridj - برج بوعريريج</option><option value="Boumerdes">35 - Boumerdes - بومرداس</option><option value="El Tarf">36 - El Tarf - الطارف</option><option value="Tindouf">37 - Tindouf - تندوف</option><option value="Tissemsilt">38 - Tissemsilt - تسمسيلت</option><option value="El Oued">39 - El Oued - الوادي</option><option value="Khenchela">40 - Khenchela - خنشلة</option><option value="Souk Ahras">41 - Souk Ahras - سوق أهراس</option><option value="Tipaza">42 - Tipaza - تيبازة</option><option value="Mila">43 - Mila - ميلة</option><option value="Ain Defla">44 - Ain Defla - عين الدفلى</option><option value="Naama">45 - Naama - النعامة</option><option value="Ain Temouchent">46 - Ain Temouchent - عين تموشنت</option><option value="Ghardaia">47 - Ghardaia - غرداية</option><option value="Relizane">48 - Relizane - غليزان</option><option value="Timimoun">49 - Timimoun - تميمون</option><option value="Bordj Badji Mokhtar">50 - Bordj Badji Mokhtar - برج باجي مختار</option><option value="Ouled Djellal">51 - Ouled Djellal - أولاد جلال</option><option value="Beni Abbes">52 - Beni Abbes - بني عباس</option><option value="In Salah">53 - In Salah - عين صالح</option><option value="In Guezzam">54 - In Guezzam - عين قزام</option><option value="Touggourt">55 - Touggourt - تقرت</option><option value="Djanet">56 - Djanet - جانت</option><option value="El M'Ghair">57 - El M'Ghair - المغير</option><option value="El Meniaa">58 - El Meniaa - المنيعة</option>
+                    </select>
+
+                    <textarea id="address" required placeholder="العنوان بالتفصيل" data-placeholder-ar="العنوان بالتفصيل" data-placeholder-en="Detailed Address" class="w-full p-5 bg-slate-50/50 rounded-2xl border-none ring-1 ring-slate-200 outline-none focus:ring-2 focus:ring-blue-500 h-32"></textarea>
+
+                    <button type="submit" id="submitBtn" class="w-full bg-blue-600 text-white text-2xl font-black py-6 rounded-2xl shadow-xl hover:bg-black transition-all" data-ar="تأكيد الطلب الآن" data-en="Confirm Order Now">تأكيد الطلب الآن</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function toggleLang() {
+            const h = document.getElementById('mainHtml');
+            const b = document.getElementById('langBtn');
+            const isAr = h.getAttribute('dir') === 'rtl';
+
+            // تغيير الاتجاه واللغة
+            h.setAttribute('dir', isAr ? 'ltr' : 'rtl');
+            h.setAttribute('lang', isAr ? 'en' : 'ar');
+            b.innerText = isAr ? 'العربية' : 'English';
+
+            // ترجمة كافة النصوص التي تحمل data-ar و data-en
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                el.innerText = isAr ? el.getAttribute('data-en') : el.getAttribute('data-ar');
+            });
+
+            // ترجمة الـ Placeholders (مربعات الإدخال)
+            document.querySelectorAll('[data-placeholder-ar]').forEach(el => {
+                el.placeholder = isAr ? el.getAttribute('data-placeholder-en') : el.getAttribute('data-placeholder-ar');
+            });
+
+            // ترجمة نصوص نافذة النجاح
+            document.getElementById('successTitle').innerText = isAr ? "Order Successful!" : "تم طلبك بنجاح!";
+            document.getElementById('successText').innerText = isAr ? "We will contact you soon." : "سنتصل بك قريباً لتأكيد الطلب.";
+            document.getElementById('successBtn').innerText = isAr ? "OK" : "موافق";
+        }
+
+        function sendOrder(e) {
+            e.preventDefault();
+            const myNum = "213699402320";
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phoneInput').value;
+            const wilaya = document.getElementById('wilayaSelect').value;
+            const addr = document.getElementById('address').value;
+
+            // إظهار رسالة النجاح
+            document.getElementById('successModal').style.display = 'flex';
+
+            const msg = `*طلب جديد*%0Aالإسم: ${name}%0Aالهاتف: ${phone}%0Aالولاية: ${wilaya}%0Aالعنوان: ${addr}`;
+
+            setTimeout(() => {
+                window.open(`https://wa.me/${myNum}?text=${msg}`, '_blank');
+                document.getElementById('actualForm').reset();
+            }, 1500);
+        }
+
+        function closeModal() { document.getElementById('successModal').style.display = 'none'; }
+    </script>
+</body>
+</html>
